@@ -1,0 +1,84 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+
+*{
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+    font-family: "Poppins", sans-serif;
+}
+ body {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.45)), url('https://images.pexels.com/photos/6738611/pexels-photo-6738611.jpeg') center center / cover no-repeat;
+  overflow: hidden;
+  padding: 20px;
+  background-size: cover;
+  background-position: center;
+}
+
+.glass-card {
+    position: relative;
+    width: 100%;
+    max-width: 375px;
+    background: rgba(0, 0, 0, 0);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-radius: 14px;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    border-top: 1px solid rgba(255, 255, 255, 0.4);
+    border-left: 1px solid rgba(255, 255, 255, 0.3);
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.75), inset 0 1px 2px rgba(255, 255, 255, 0.25);
+    padding: 42px 34px 36px;
+    color: #fff;
+    overflow: hidden;
+}
+
+.glass-card h2{
+    font-size: 1.85rem;
+    font-weight: 700;
+    text-align: center;
+    color:#fff ;
+    margin-bottom: 34px;
+    letter-spacing:0.4px;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.8);
+}
+
+.field-group{
+    position:relative;
+    margin-bottom:28px;
+}
+
+.field-group input{
+    width: 100%;
+    background: transparent;
+    border: none;
+    border-bottom: 1.2px solid rgba(255, 255, 255, 0.4);
+    padding: 10px 0.8px;
+    font-family: inherit;
+    font-size: 0.95rem;
+    color: #fff;
+    outline: none;
+    transition: border-color 0.25s ease;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0,8);
+}
+ 
+.glass-card button {
+  width: 100%;
+  padding: 12px;
+  margin: 15px 0;
+  border: none;
+  border-radius: 25px;
+  background: #ffffff;
+  color: #1a1a2e;
+  font-size: 1rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.glass-card button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(255, 255, 255, 0.3);
+}

@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard — Zourou's lab</title>
+    <link rel="stylesheet" href="dashboard.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
+    <link rel="stylesheet" href="simcir.css">
+    <link rel="stylesheet" href="simcir-basicset.css">
+</head>
+
+
+<body>
+    
+    <aside class="sidebar">
+        <header class="sidebar_header">
+            <a href="#" class="header_logo">Zourou's lab</a>
+            <button class="toggler sidebar-toggler">
+                <span class="material-symbols-rounded">chevron_left</span>
+            </button>
+        </header>
+
+        <nav class="sidebar_nav">
+            <ul class="nav_list primary_nav"> 
+                <li class="nav_item">
+                    <a href="#" class="nav_link" data-target="accueil">
+                        <span class="nav_icon material-symbols-rounded">home</span>
+                        <span class="nav_label">Accueil</span>
+                    </a>
+                    <span class="nav_tooltip">Accueil</span>
+                </li>
+                <li class="nav_item">
+                    <a href="#" class="nav_link" data-target="projets">
+                        <span class="nav_icon material-symbols-rounded">dashboard</span>
+                        <span class="nav_label">Mes Projets</span>
+                    </a>
+                    <span class="nav_tooltip">Mes Projets</span>
+                </li>
+                <li class="nav_item">
+                    <a href="#" class="nav_link" data-target="liens">
+                        <span class="nav_icon material-symbols-rounded">link</span>
+                        <span class="nav_label">Liens</span>
+                    </a>
+                    <span class="nav_tooltip">Liens</span>
+                </li>
+                <li class="nav_item">
+                    <a href="#" class="nav_link" data-target="pcb">
+                        <span class="nav_icon material-symbols-rounded">developer_board</span>
+                        <span class="nav_label">Éditer un PCB</span>
+                    </a>
+                    <span class="nav_tooltip">Éditer un PCB</span>
+                </li>
+            </ul>
+
+            <ul class="nav_list secondary_nav">
+                <li class="nav_item">
+                    <a href="#" class="nav_link" data-target="compte">
+                        <span class="nav_icon material-symbols-rounded">person</span>
+                        <span class="nav_label">Mon compte</span>
+                    </a>
+                    <span class="nav_tooltip">Mon compte</span>
+                </li>
+                <li class="nav_item">
+                    <a href="../index.html" class="nav_link" id="logout-btn">
+                        <span class="nav_icon material-symbols-rounded">logout</span>
+                        <span class="nav_label">Déconnexion</span>
+                    </a>
+                    <span class="nav_tooltip">Déconnexion</span>
+                </li>
+            </ul>
+        </nav>
+    </aside>
+
+    <!-- Tout le contenu principal est maintenant bien rangé À L'INTÉRIEUR de <main> -->
+    <main class="main-content">
+        <section id="accueil" class="page-section active">
+            
+
+<div class="welcome-card">
+    <div class="gauge">
+        <div class="progress">
+            <div class="bar"></div>
+            <div class="needle"></div>
+        </div>
+    </div>
+
+    <div class="welcome-info">
+        <h2>Prêt à câbler votre prochain montage ?</h2>
+        <p class="gauge-caption">Boostez votre productivité ! Vos montages, composants et PCB maintenant au même endroit.</p>
+        <button class="btn-primary" onclick="document.querySelector('[data-target=\'projets\']').click()">+ Nouveau projet</button>
+    </div>
+</div>
+
+
+
+        </section>
+
+        <section id="projets" class="page-section">
+            <h1>Mes Projets Électroniques</h1>
+        </section>
+
+        <section id="liens" class="page-section">
+            <h1>Mes Liens & Fournisseurs</h1>
+        </section>
+
+        <section id="pcb" class="page-section">
+            <h1>Éditeur de PCB</h1>
+<div class="simcir">
+{
+  "width": 800,
+  "height": 450,
+  "showToolbox": true,
+  "devices": [
+    {"type": "In", "id": "dev0", "x": 100, "y": 100, "label": "Entrée"},
+    {"type": "Out", "id": "dev1", "x": 300, "y": 100, "label": "Sortie"}
+  ],
+  "connectors": [
+    {"from": "dev1.in0", "to": "dev0.out0"}
+  ]
+}
+</div>
+
+
+
+        </section>
+
+        <section id="compte" class="page-section">
+            <h1>Mon Compte</h1>
+        </section>
+    </main>
+
+<script src="simcir.js"></script>
+<script src="simcir-basicset.js"></script>
+<script src="dashboard.js"></script>
+
+</body>
+</html>
+

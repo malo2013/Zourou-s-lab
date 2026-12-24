@@ -1,0 +1,329 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+
+* {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+    font-family: "Poppins", sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    background: linear-gradient(#f1faff, #cbe4ff);
+}
+
+.sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 270px;
+    margin: 16px;
+    border-radius: 16px;
+    background: #151a2d;
+    height: calc(100vh - 32px);
+    transition: all 0.4s ease;
+}
+
+
+
+.sidebar.collapsed {
+    width: 85px;
+}
+
+.sidebar .sidebar_header {
+    display: flex;
+    position: relative;
+    padding: 25px 20px;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.sidebar_header .header_logo {
+    color: #fff;
+    font-size: 1.3rem;
+    font-weight: 700;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: opacity 0.3s ease;
+}
+
+.sidebar.collapsed .header_logo {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.sidebar_header .toggler {
+    height: 35px;
+    width: 35px;
+    color: #151a2d;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    background: #fff;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    transition: 0.4s ease;
+}
+
+.sidebar_header .toggler:hover {
+    background: #dde4fb;
+}
+
+.sidebar_header .sidebar-toggler {
+    position: absolute;
+    right: 20px;
+}
+
+.sidebar.collapsed .sidebar_header .toggler {
+    transform: translate(-4px, 65px);
+}
+
+.sidebar.collapsed .sidebar_header .toggler span {
+    transform: rotate(180deg);
+}
+
+/* Contenu principal à droite */
+.main-content {
+    margin-left: 300px;
+    padding: 32px;
+    transition: margin-left 0.4s ease;
+}
+
+.sidebar.collapsed ~ .main-content {
+    margin-left: 115px;
+}
+.sidebar_nav .nav_link{
+    color: #fff;
+    display: flex;
+    gap: 12px;
+    white-space: nowrap;
+    border-radius: 8px;
+    padding: 12px 15px; 
+    align-items: center;
+    text-decoration: none;
+    transition: 0.4s ease;
+
+}
+.sidebar.collapsed .sidebar_nav .nav_link{
+    border-radius: 12px;
+}
+
+.sidebar .sidebar_nav .nav_link .nav_label{
+    transition: opacity 0.3 ease;
+}
+
+.sidebar.collapsed .sidebar_nav .nav_link .nav_label{
+    opacity: 0;
+    pointer-events: none;
+}
+
+.sidebar_nav .nav_link:hover{
+    color: #151a2d;
+    background: #fff;
+}
+
+.sidebar_nav .nav_item{
+    position: relative;
+
+}
+
+.sidebar_nav .nav_tooltip {
+    position: absolute;
+    top: -10px;
+    opacity: 0;
+    color: #151a2d;
+    display: none;
+    pointer-events: none;
+    padding: 6px 12px;
+    border-radius: 8px;
+    white-space: nowrap;
+    background: #fff;
+    left: calc(100% + 25px);
+    box-shadow: 0.5px 10px rgba(0, 0, 0, 0.1);
+    transition: 0s;
+} 
+
+.sidebar.collapsed .sidebar_nav .nav_tooltip{
+    display: block;
+}
+
+.sidebar_nav .nav_item.nav_item:hover .nav_tooltip{
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateY(50%);
+    transition: all 0.4s ease;
+}
+
+.sidebar_nav .secondary_nav{
+    position: absolute;
+    bottom: 30px;
+    width: 100%;
+}
+.sidebar_nav .primary_nav {
+    transform: translateY(15px);
+    transition: 0.4s ease;
+}
+
+.sidebar.collapsed .sidebar_nav .primary_nav {
+    transform: translateY(65px);
+}
+.sidebar_nav .nav_list {
+    list-style: none;
+    display: flex;
+    gap: 4px;
+    padding: 0 15px;
+    flex-direction: column;
+}
+
+
+
+
+/* Gestion des pages sans rechargement (SPA) */
+.page-section {
+    display: none;
+}
+
+.page-section.active {
+    display: block;
+}
+
+:root {
+    --gray: rgb(34, 48, 64);
+    --blue: rgb(0, 122, 255);
+    --green: rgb(6, 215, 108);
+    --white: rgb(253, 251, 252);
+}
+
+.gauge {
+    position: relative;
+    width: 200px;
+    height: 200px;
+    margin-top: 24px;
+
+}
+
+
+.progress {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border: 0.1rem solid var(--gray);
+    border-bottom: #cbe4ff;
+    border-radius: 50%;
+    outline: 0.2rem solid var(--gray);
+    outline-offset: 0.4rem;
+    overflow: hidden;
+}
+
+.progress::before{
+    position: absolute;
+    content: '';
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%,-50%);
+    width: 80%;
+    height: 80%;
+    background-color:#cbe4ff;
+    z-index: 200;
+    border-radius: 50%;
+}
+.progress::after {
+    position: absolute;
+    content: '';
+    top: 50%;
+    left: 0;
+    width: 100%;
+    height: 50%;
+    background-color: #cbe4ff;
+    z-index: 100;
+}
+
+.bar {
+    position: absolute;
+    width: 50%;
+    height: 100%;
+    background-color: var(--green);
+    transform: rotate(90deg);
+    transform-origin: center right;
+    animation: rotate 2s ease-in-out ;
+}
+.needle{
+       position: absolute;
+       width: 100%;
+       height: 50%;
+       background-color: var(--white)!important;
+       clip-path: polygon(50% 0, 50% 0, 52% 100%, 48% 100%);
+       transform: rotate(90deg);
+       transform-origin: bottom center;
+       animation: rotate 2s ease-in-out; 
+       z-index: 300;
+}
+
+@keyframes rotate {
+    0% {
+        background-color: var(--blue);
+        transform: rotate(-90deg);
+    }
+    80% {
+        background-color: var(--blue);
+    }
+    100% {
+        background-color: var(--green);
+        transform: rotate(90deg);
+
+    }
+}
+.welcome-card {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+    flex-wrap: wrap; /* Passe l'un sous l'autre automatiquement sur écran fractionné */
+    background: rgba(255, 255, 255, 0.55);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    border-radius: 20px;
+    padding: 32px;
+    margin-top: 24px;
+    max-width: 900px;
+    box-shadow: 0 8px 32px rgba(21, 26, 45, 0.08);
+}
+
+.welcome-card .gauge {
+    margin-top: 0;
+    flex-shrink: 0; /* Empêche la jauge de s'écraser */
+}
+
+.welcome-info {
+    flex: 1;
+    min-width: 250px;
+}
+
+.welcome-info h2 {
+    color: #151a2d;
+    margin-bottom: 10px;
+}
+
+.gauge-caption {
+    margin-top: 0;
+    margin-bottom: 20px;
+    color: #334155;
+    line-height: 1.5;
+}
+
+.btn-primary {
+    background: #151a2d;
+    color: #ffffff;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 10px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.btn-primary:hover {
+    background: #252e4d;
+    transform: translateY(-2px);
+}
+

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zouroutronics</title>
+    <link rel="stylesheet" href="login/style.css">
+</head>
+<body>
+   <div class="glass-card" >
+    <h2>Login</h2>
+    <form id="form">
+
+        <div class="field-group">
+            <input type="email" id="emailInput" required
+            autocomplete="off">
+            <label for="emailInput">Entrez votre 
+                adresse mail</label>
+        </div>
+
+        <div class="field-group">
+            <input type="password" id="passInput" required
+            autocomplete="off">
+            <label for="passInput">Entrez votre 
+                mot de passe</label>
+        </div>
+
+        <div class="option-row">
+            <label class="remember-wrap">
+                <input type="checkbox" checked id="remember">
+                <span>Se souvenir de moi</span>
+            </label>
+             <a href="#" class="forgot-link">Mot 
+                de passe oublié?</a>
+        </div>
+
+        <button type="submit" class="Login-btn">Se connecter</button>
+        <div class="register-text">Pas encore de compte ?<a href="login/Inscription.html">En créer un </a>
+    </form>
+   </div>
+   <script src="login/script.js"></script>
+</body>
+</html>
