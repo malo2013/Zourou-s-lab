@@ -54,6 +54,15 @@ if (forgotPassLink) {
         }
     });
 }
+const demoBtn = document.getElementById('demo-btn');
+if (demoBtn) {
+    demoBtn.addEventListener('click', () => {
+        localStorage.setItem('estConnecte', 'true');
+        localStorage.setItem('pseudoUtilisateur', 'Visiteur Hack Club');
+        window.location.href = 'dashboard/dashboard.html';
+    });
+}
+
 
 
 
