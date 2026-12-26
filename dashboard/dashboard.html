@@ -38,18 +38,18 @@
                     <span class="nav_tooltip">Mes Projets</span>
                 </li>
                 <li class="nav_item">
-                    <a href="#" class="nav_link" data-target="liens">
-                        <span class="nav_icon material-symbols-rounded">link</span>
-                        <span class="nav_label">Liens</span>
-                    </a>
-                    <span class="nav_tooltip">Liens</span>
-                </li>
-                <li class="nav_item">
                     <a href="#" class="nav_link" data-target="pcb">
                         <span class="nav_icon material-symbols-rounded">developer_board</span>
                         <span class="nav_label">Éditer un PCB</span>
                     </a>
                     <span class="nav_tooltip">Éditer un PCB</span>
+                </li>
+                <li class="nav_item">
+                    <a href="#" class="nav_link" data-target="pdf">
+                        <span class="nav_icon material-symbols-rounded">picture_as_pdf</span>
+                        <span class="nav_label">Exporter en PDF</span>
+                    </a>
+                    <span class="nav_tooltip">Exporter en PDF</span>
                 </li>
             </ul>
 
@@ -72,41 +72,34 @@
         </nav>
     </aside>
 
-    <!-- Tout le contenu principal est maintenant bien rangé À L'INTÉRIEUR de <main> -->
     <main class="main-content">
         <section id="accueil" class="page-section active">
-            
+            <div class="welcome-card">
+                <div class="gauge">
+                    <div class="progress">
+                        <div class="bar"></div>
+                        <div class="needle"></div>
+                    </div>
+                </div>
 
-<div class="welcome-card">
-    <div class="gauge">
-        <div class="progress">
-            <div class="bar"></div>
-            <div class="needle"></div>
-        </div>
-    </div>
-
-    <div class="welcome-info">
-        <h2>Prêt à câbler votre prochain montage ?</h2>
-        <p class="gauge-caption">Boostez votre productivité ! Vos montages, composants et PCB maintenant au même endroit.</p>
-        <button class="btn-primary" onclick="document.querySelector('[data-target=\'projets\']').click()">+ Nouveau projet</button>
-    </div>
-</div>
-
-
-
+                <div class="welcome-info">
+                    <h2>Prêt à câbler votre prochain montage ?</h2>
+                    <p class="gauge-caption">Boostez votre productivité ! Vos montages, composants et PCB maintenant au même endroit.</p>
+                    <button class="btn-primary" onclick="document.querySelector('[data-target=\'projets\']').click()">+ Nouveau projet</button>
+                </div>
+            </div>
         </section>
 
         <section id="projets" class="page-section">
             <h1>Mes Projets Électroniques</h1>
-        </section>
+    <div id="saved-projects-grid" class="projects-grid"></div>
+</section>
 
-        <section id="liens" class="page-section">
-            <h1>Mes Liens & Fournisseurs</h1>
         </section>
 
         <section id="pcb" class="page-section">
             <h1>Éditeur de PCB</h1>
-<div class="simcir">
+            <div class="simcir">
 {
   "width": 800,
   "height": 450,
@@ -119,21 +112,82 @@
     {"from": "dev1.in0", "to": "dev0.out0"}
   ]
 }
-</div>
-
-
-
+            </div>
         </section>
 
-        <section id="compte" class="page-section">
-            <h1>Mon Compte</h1>
-        </section>
-    </main>
+        <section id="pdf" class="page-section">
+    <div class="pdf-workspace">
+        <!-- Colonne 1 : Le formulaire de saisie -->
+        <div class="form-card">
+            <h3>Créer ma fiche projet</h3>
+                    <input type="file" id="comp-photo-file" accept="image/*">
+            <div class="box">
+                <p>Nom du projet</p>
+                <input type="text" id="pdf-nom" placeholder="ex: Système d'arrosage">
+            </div>
+            <div class="box">
+                <p>Date de création du projet</p>
+                <input type="text" id="pdf-date" placeholder="ex: 26.12.2026">
+            </div>
+            <div class="box">
+                <p>Langage de programmation cible</p>
+                <input type="text" id="pdf-code" placeholder="ex: C++, MicroPython...">
+            </div>
+            <div class="box">
+                <p>Liens des composants</p>
+                <input type="url" id="comp-link" placeholder="https://...">
+            </div>
+            <div class="box">
+                <p>Explications / Question pour l'IA</p>
+                <textarea id="pdf-notes" rows="5" placeholder="Décrivez le montage ou posez votre question..."></textarea>
+            </div>
 
-<script src="simcir.js"></script>
-<script src="simcir-basicset.js"></script>
-<script src="dashboard.js"></script>
+            <div class="pdf-actions">
+                <button type="button" id="btn-import-pcb">Importer mon schéma PCB</button>
+                <button type="button" id="telecharger-le-PDF">Télécharger le PDF</button>
+           
+            </div>
+ <p class="pdf-hint">💡 Astuce : Dans la fenêtre qui s'ouvre, choisissez <strong>« Enregistrer au format PDF »</strong> comme destination.</p>
 
+
+        </div>
+
+        <div class="pdf-preview" id="fiche-exportable">
+            
+
+
+            <h2 id="preview-nom">Titre du projet</h2>
+            <p class="preview-meta">Date : <span id="preview-date">--/--/----</span> | Langage : <span id="preview-code">-</span></p>
+            <hr>
+            <h4>Schéma du circuit</h4>
+            <div id="preview-schema">Aucun schéma importé</div>
+            <h4>Notes & Composants</h4>
+            <p id="preview-notes">Vos explications apparaîtront ici...</p>
+            <p><strong>Lien composant :</strong> <span id="preview-link">-</span></p>
+            <div id="preview-product-box"></div>
+
+        </div>
+    </div>
+</section>
+
+<section id="compte" class="page-section">
+    <h1>Mon Compte</h1>
+    <div class="welcome-card">
+        <div class="welcome-info">
+            <h2>Profil Makerspace : <span id="compte-username">Invité</span></h2>
+
+            <p class="gauge-caption">Statut : <strong>Connecté en local</strong> • Projets sauvegardés : <strong id="compte-nb-projets">0</strong></p>
+            <div class="pdf-actions">
+                <button type="button" class="btn-small btn-delete" id="btn-reset-data">Effacer tous mes projets</button>
+                <a href="../index.html" class="btn-primary" id="logout-btn-card" style="text-decoration:none; display:inline-block;">Se déconnecter</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+    <script src="simcir.js"></script>
+    <script src="simcir-basicset.js"></script>
+    <script src="dashboard.js"></script>
 </body>
 </html>
-
